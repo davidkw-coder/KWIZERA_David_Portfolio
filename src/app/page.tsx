@@ -1,7 +1,6 @@
 import Hero from "@/components/sections/Hero";
 import Intro from "@/components/sections/Intro";
 import Expertise from "@/components/sections/Expertise";
-import Marquee from "@/components/Marquee";
 import About from "@/components/sections/About";
 import Experience from "@/components/sections/Experience";
 import Skills from "@/components/sections/Skills";
@@ -15,12 +14,11 @@ export default function Home() {
       <Hero />
       <Intro />
       <Expertise />
-      <Marquee />
       <About />
       <Experience />
-      <Skills />
       <div className="section--dark">
         <Work />
+        <Skills />
         <Contact />
         <Footer />
       </div>

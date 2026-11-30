@@ -28,9 +28,9 @@ export const site = {
 
 export const nav = [
   { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
-  { label: "Skills", href: "#skills" },
-  { label: "Work", href: "#work" },
+  { label: "Career", href: "#experience" },
+  { label: "Projects", href: "#work" },
+  { label: "Tools", href: "#skills" },
 ];
 
 export const hero = {
@@ -51,9 +51,6 @@ export const hero = {
     { label: "LinkedIn", handle: "in/davidkwizera", href: "https://linkedin.com" },
     { label: "X", handle: "@davidkwizera", href: "https://x.com" },
   ],
-  /** Image prompt used to render the hero portrait. */
-  portraitPrompt:
-    "editorial studio portrait of a confident young Black male software engineer, dark charcoal turtleneck, neutral warm off-white seamless backdrop, soft directional key light, shallow depth of field, 85mm lens, high-end magazine photography, muted warm palette",
 };
 
 export const intro = {
@@ -161,7 +158,7 @@ export const experience = {
 };
 
 export const skills = {
-  label: "Skills",
+  label: "Tools",
   title: ["The tools I reach", "for, by default."],
   groups: [
     {

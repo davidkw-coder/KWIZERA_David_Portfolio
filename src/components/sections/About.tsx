@@ -1,6 +1,6 @@
-import { about, hero } from "@/data/content";
-import { img } from "@/lib/img";
+import { about } from "@/data/content";
 import { delay } from "@/lib/reveal";
+import portrait from "../../../assets/KwizeraDavid_Gradient_HD.png";
 
 export default function About() {
   return (
@@ -19,7 +19,7 @@ export default function About() {
           <figure className="about__figure">
             <div className="about__img" data-reveal-img>
               <img
-                src={img(hero.portraitPrompt, "portrait_4_3")}
+                src={portrait.src}
                 alt={about.title.join(" ")}
                 loading="lazy"
               />

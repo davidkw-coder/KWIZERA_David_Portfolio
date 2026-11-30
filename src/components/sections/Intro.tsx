@@ -20,7 +20,7 @@ function Statement({ text }: { text: string }) {
 
 export default function Intro() {
   return (
-    <section className="section intro">
+    <section className="section intro" id="intro">
       <div className="container">
         <div className="intro__grid">
           <div>

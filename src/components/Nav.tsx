@@ -97,8 +97,7 @@ export default function Nav() {
         </div>
 
         <a className="btn nav__cta" href="#contact">
-          <span className="nav__status" aria-hidden="true" />
-          <span>{site.available}</span>
+          <span>Let&apos;s Talk</span>
           <span className="btn__arrow">↗</span>
         </a>
 
@@ -137,7 +136,7 @@ export default function Nav() {
             onClick={() => setMenuOpen(false)}
             style={{ transitionDelay: menuOpen ? "0.42s" : "0s" }}
           >
-            Contact
+            Let&apos;s Talk
           </a>
         </nav>
         <div className="menu__foot">
