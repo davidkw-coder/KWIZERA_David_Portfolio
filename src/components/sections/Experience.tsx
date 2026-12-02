@@ -42,11 +42,17 @@ export default function Experience() {
               </div>
 
               <div className="exp__aside">
-                <p className="exp__period">
-                  {role.period}
-                  <br />
-                  <span className="exp__duration">{role.duration}</span>
-                </p>
+                {role.period ? (
+                  <p className="exp__period">
+                    {role.period}
+                    {role.duration ? (
+                      <>
+                        <br />
+                        <span className="exp__duration">{role.duration}</span>
+                      </>
+                    ) : null}
+                  </p>
+                ) : null}
                 <div className="exp__tags">
                   {role.tags.map((tag) => (
                     <span className="tag" key={tag}>

@@ -20,17 +20,18 @@ function Statement({ text }: { text: string }) {
 
 export default function Intro() {
   return (
-    <section className="section intro" id="intro">
+    <section className="section section--dark intro" id="intro">
       <div className="container">
         <div className="intro__grid">
-          <div>
-            <p className="eyebrow" data-reveal>
+          <div className="intro__lead">
+            <p className="eyebrow intro__label" data-reveal>
+              <span aria-hidden="true">// </span>
               {intro.label}
             </p>
             <p
               className="intro__statement"
               data-reveal
-              style={{ ...delay(0.08), marginTop: "var(--space-6)" }}
+              style={{ ...delay(0.08) }}
             >
               <Statement text={intro.statement} />
             </p>

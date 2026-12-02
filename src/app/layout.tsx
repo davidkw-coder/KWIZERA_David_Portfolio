@@ -25,7 +25,6 @@ const dmMono = DM_Mono({
 export const metadata: Metadata = {
   title: site.meta.title,
   description: site.meta.description,
-  metadataBase: new URL("https://davidkwizera.dev"),
   openGraph: {
     title: site.meta.title,
     description: site.meta.description,

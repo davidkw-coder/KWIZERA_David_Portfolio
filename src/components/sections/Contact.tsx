@@ -1,62 +1,103 @@
-import { contact } from "@/data/content";
-import { delay } from "@/lib/reveal";
+"use client";
 
-/** Renders `**bold**` spans inside a paragraph. */
-function RichParagraph({ text }: { text: string }) {
-  return (
-    <>
-      {text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
-        part.startsWith("**") && part.endsWith("**") ? (
-          <strong key={i}>{part.slice(2, -2)}</strong>
-        ) : (
-          <span key={i}>{part}</span>
-        )
-      )}
-    </>
-  );
-}
+import { useState } from "react";
+import { contact, site, skills } from "@/data/content";
+import portrait from "../../../assets/KwizeraDavid_Gradient_HD.png";
 
 export default function Contact() {
+  const [isFlipped, setIsFlipped] = useState(false);
+  const channels = [
+    { ...contact.channels.find((channel) => channel.label === "LinkedIn")!, icon: "in" },
+    { ...contact.channels.find((channel) => channel.label === "Email")!, icon: "✉" },
+    {
+      label: "Phone",
+      value: site.phone,
+      href: `tel:${site.phone.replace(/\s/g, "")}`,
+      icon: "☎",
+    },
+  ];
+
   return (
-    <section className="section contact" id="contact">
-      <div className="container">
-        <p className="eyebrow" data-reveal>
-          {contact.label}
-        </p>
-        <h2 className="contact__title" data-reveal style={delay(0.06)}>
-          {contact.title[0]}{" "}
-          <span className="accent">{contact.title[1]}</span>
-        </h2>
+    <section className="contact" id="contact" aria-label="Contact badge">
+      <div className="contact__lanyard" aria-hidden="true">
+        <span className="contact__strap" />
+        <span className="contact__clip" />
+        <span className="contact__ring" />
+      </div>
 
-        <div className="contact__grid">
-          <div className="contact__body">
-            {contact.paragraphs.map((paragraph, i) => (
-              <p data-reveal style={delay(i * 0.08)} key={i}>
-                <RichParagraph text={paragraph} />
-              </p>
-            ))}
-            <div data-reveal style={delay(0.18)}>
-              <a className="btn" href={contact.primaryCta.href}>
-                {contact.primaryCta.label}
-                <span className="btn__arrow">↗</span>
-              </a>
-            </div>
-          </div>
-
-          <div className="contact__channels" data-reveal style={delay(0.14)}>
-            {contact.channels.map((channel) => (
-              <a
-                className="contact__channel"
-                href={channel.href}
-                target={channel.href.startsWith("http") ? "_blank" : undefined}
-                rel="noreferrer"
-                key={channel.label}
+      <div className={`contact__badge${isFlipped ? " is-flipped" : ""}`}>
+        <div className="contact__badge-inner">
+          <article
+            className="contact__card contact__card--front"
+            aria-labelledby="contact-name"
+            aria-hidden={isFlipped}
+            inert={isFlipped}
+          >
+            <div className="contact__photo">
+              <img src={portrait.src} alt={`${site.name} portrait`} />
+              <span className="contact__micro">// CONTACT</span>
+              <span className="contact__target" aria-hidden="true" />
+              <button
+                className="contact__flip-hint"
+                type="button"
+                onClick={() => setIsFlipped(true)}
+                aria-label="Flip badge to profile details"
               >
-                <span className="k">{channel.label}</span>
-                <span className="v">{channel.value}</span>
-              </a>
-            ))}
-          </div>
+                TAP TO FLIP
+              </button>
+            </div>
+
+            <div className="contact__identity">
+              <h1 id="contact-name">{site.name}</h1>
+              <p>{site.role} <span>·</span> {site.location}</p>
+            </div>
+
+            <div className="contact__channels">
+              {channels.map((channel) => (
+                <a
+                  className="contact__channel"
+                  href={channel.href}
+                  target={channel.href.startsWith("http") ? "_blank" : undefined}
+                  rel="noreferrer"
+                  key={channel.label}
+                >
+                  <span className="contact__channel-icon" aria-hidden="true">{channel.icon}</span>
+                  <span className="contact__channel-copy">
+                    <span className="k">{channel.label}</span>
+                    <span className="v">{channel.value}</span>
+                  </span>
+                  <span className="contact__channel-arrow" aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+
+            <a className="contact__back" href="#hero">
+              <span aria-hidden="true">↑</span> Back to top
+            </a>
+          </article>
+
+          <article
+            className="contact__card contact__card--back"
+            aria-hidden={!isFlipped}
+            inert={!isFlipped}
+          >
+            <p className="contact__back-micro">// PROFILE</p>
+            <div>
+              <h2>{site.name}</h2>
+              <p className="contact__back-role">{site.role} · {site.location}</p>
+              <p className="contact__back-copy">{contact.paragraphs[0]}</p>
+            </div>
+            <ul className="contact__back-tools" aria-label="Core technologies">
+              {skills.featured.map((tool) => <li key={tool}>{tool}</li>)}
+            </ul>
+            <button
+              className="contact__back contact__flip-back"
+              type="button"
+              onClick={() => setIsFlipped(false)}
+            >
+              <span aria-hidden="true">↻</span> Back to contact
+            </button>
+          </article>
         </div>
       </div>
     </section>

@@ -19,8 +19,8 @@ export default function Home() {
       <div className="section--dark">
         <Work />
         <Skills />
-        <Contact />
         <Footer />
+        <Contact />
       </div>
     </>
   );

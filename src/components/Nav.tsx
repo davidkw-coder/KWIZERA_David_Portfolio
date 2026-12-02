@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { nav, site } from "@/data/content";
 
 export default function Nav() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [active, setActive] = useState("");
@@ -27,16 +30,19 @@ export default function Nav() {
 
   /* Track which section is in view for the sliding pill indicator. */
   useEffect(() => {
-    const sections = nav
-      .map((item) => document.querySelector(item.href))
-      .filter((el): el is Element => Boolean(el));
+    const sections = [
+      ...nav.map((item) => document.querySelector(item.href)),
+      document.querySelector("#contact"),
+    ].filter((el): el is Element => Boolean(el));
 
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
           .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target.id) setActive(`#${visible.target.id}`);
+        if (visible?.target.id) {
+          setActive(visible.target.id === "about" ? "/about" : `#${visible.target.id}`);
+        }
       },
       { rootMargin: "-45% 0px -50% 0px", threshold: [0, 0.25, 0.6] }
     );
@@ -67,14 +73,14 @@ export default function Nav() {
   return (
     <>
       <header
-        className={`nav${scrolled ? " is-scrolled" : ""}${
-          hidden && !menuOpen ? " is-hidden" : ""
+        className={`nav${scrolled ? " is-scrolled" : ""}${active === "#contact" ? " is-contact" : ""}${
+          hidden && !menuOpen && active !== "#contact" ? " is-hidden" : ""
         }`}
       >
-        <a className="nav__logo" href="#hero" aria-label={`${site.name} — home`}>
+        <Link className="nav__logo" href="/" aria-label={`${site.name} — home`}>
           <span className="dot" />
           {site.name}
-        </a>
+        </Link>
 
         <div className="nav__pill" ref={pillRef}>
           <span
@@ -86,20 +92,20 @@ export default function Nav() {
             aria-hidden="true"
           />
           {nav.map((item) => (
-            <a
+            <Link
               key={item.href}
-              href={item.href}
-              className={`nav__link${active === item.href ? " is-active" : ""}`}
+              href={item.href === "#about" ? "/about" : pathname === "/" ? item.href : `/${item.href}`}
+              className={`nav__link${active === (item.href === "#about" ? "/about" : item.href) ? " is-active" : ""}`}
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </div>
 
-        <a className="btn nav__cta" href="#contact">
+        <Link className="btn nav__cta" href="/#contact">
           <span>Let&apos;s Talk</span>
           <span className="btn__arrow">↗</span>
-        </a>
+        </Link>
 
         <button
           className="nav__burger"
@@ -122,22 +128,22 @@ export default function Nav() {
         </button>
         <nav className="menu__links">
           {nav.map((item, i) => (
-            <a
+            <Link
               key={item.href}
-              href={item.href}
+              href={item.href === "#about" ? "/about" : pathname === "/" ? item.href : `/${item.href}`}
               onClick={() => setMenuOpen(false)}
               style={{ transitionDelay: menuOpen ? `${0.08 * i + 0.1}s` : "0s" }}
             >
               {item.label}
-            </a>
+            </Link>
           ))}
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             onClick={() => setMenuOpen(false)}
             style={{ transitionDelay: menuOpen ? "0.42s" : "0s" }}
           >
             Let&apos;s Talk
-          </a>
+          </Link>
         </nav>
         <div className="menu__foot">
           <span>{site.email}</span>

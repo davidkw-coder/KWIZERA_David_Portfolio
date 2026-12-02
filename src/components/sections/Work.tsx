@@ -1,6 +1,12 @@
 import { work } from "@/data/content";
-import { img } from "@/lib/img";
 import { delay } from "@/lib/reveal";
+import silverbackImage from "../../../assets/Silverback_screenshot.png";
+import winnazImage from "../../../assets/Winnaz_Screenshot.png";
+
+const projectImages: Record<string, string> = {
+  silverback: silverbackImage.src,
+  winnaz: winnazImage.src,
+};
 
 export default function Work() {
   return (
@@ -23,10 +29,10 @@ export default function Work() {
         <div className="work__rail">
           {work.projects.map((project) => (
             <article className="work__item" key={project.index}>
-              <div className="work__media" data-reveal-img>
+              <div className="work__media work__media--screenshot" data-reveal-img>
                 <span className="work__badge">{project.category}</span>
                 <img
-                  src={img(project.imagePrompt, project.imageSize)}
+                  src={projectImages[project.image]}
                   alt={`${project.name} — ${project.category}`}
                   loading="lazy"
                 />
@@ -45,14 +51,20 @@ export default function Work() {
                   ))}
                 </div>
 
-                <div className="work__links">
-                  <a href={project.liveUrl} target="_blank" rel="noreferrer">
-                    Live site <span className="btn__arrow">↗</span>
-                  </a>
-                  <a href={project.repoUrl} target="_blank" rel="noreferrer">
-                    Source ↗
-                  </a>
-                </div>
+                {project.liveUrl || project.repoUrl ? (
+                  <div className="work__links">
+                    {project.liveUrl ? (
+                      <a href={project.liveUrl} target="_blank" rel="noreferrer">
+                        Live site <span className="btn__arrow">↗</span>
+                      </a>
+                    ) : null}
+                    {project.repoUrl ? (
+                      <a href={project.repoUrl} target="_blank" rel="noreferrer">
+                        Source ↗
+                      </a>
+                    ) : null}
+                  </div>
+                ) : null}
               </div>
             </article>
           ))}
