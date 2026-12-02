@@ -13,6 +13,13 @@ export default function Splash() {
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setProgress(1);
+      setDone(true);
+      setHidden(true);
+      return;
+    }
+
     document.body.style.overflow = "hidden";
     const start = performance.now();
     const DURATION = 1500;

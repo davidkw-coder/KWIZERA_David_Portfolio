@@ -27,9 +27,9 @@ export default function Work() {
         </div>
 
         <div className="work__rail">
-          {work.projects.map((project) => (
+          {work.projects.map((project, i) => (
             <article className="work__item" key={project.index}>
-              <div className="work__media work__media--screenshot" data-reveal-img>
+              <div className="work__media work__media--screenshot" data-reveal-img style={delay(i * 0.12)}>
                 <span className="work__badge">{project.category}</span>
                 <img
                   src={projectImages[project.image]}

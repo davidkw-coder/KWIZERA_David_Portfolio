@@ -16,8 +16,8 @@ export default function About() {
               />
             </div>
             <div className="about__facts">
-              {about.facts.map((fact) => (
-                <div key={fact.k}>
+              {about.facts.map((fact, i) => (
+                <div data-reveal style={delay(i * 0.08)} key={fact.k}>
                   <div className="about__fact-k">{fact.k}</div>
                   <div className="about__fact-v">{fact.v}</div>
                 </div>
@@ -42,7 +42,7 @@ export default function About() {
             ))}
 
             <div className="about__cv-details">
-              <section className="about__cv-block" aria-labelledby="about-education">
+              <section className="about__cv-block" data-reveal aria-labelledby="about-education">
                 <h3 id="about-education">Education</h3>
                 <p className="about__cv-title">{about.education.title}</p>
                 <p className="about__cv-meta">
@@ -53,7 +53,7 @@ export default function About() {
                 </p>
               </section>
 
-              <section className="about__cv-block" aria-labelledby="about-credentials">
+              <section className="about__cv-block" data-reveal style={delay(0.08)} aria-labelledby="about-credentials">
                 <h3 id="about-credentials">Certifications & recognition</h3>
                 <ul className="about__credentials">
                   {about.credentials.map((credential) => (
@@ -65,7 +65,7 @@ export default function About() {
                 </ul>
               </section>
 
-              <section className="about__cv-block" aria-labelledby="about-strengths">
+              <section className="about__cv-block" data-reveal style={delay(0.16)} aria-labelledby="about-strengths">
                 <h3 id="about-strengths">Professional strengths</h3>
                 <ul className="about__strengths">
                   {about.softSkills.map((skill) => (

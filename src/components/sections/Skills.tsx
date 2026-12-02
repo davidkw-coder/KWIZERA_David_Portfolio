@@ -15,8 +15,8 @@ export default function Skills() {
         </div>
 
         <div className="skills__categories">
-          {skills.groups.map((group) => (
-            <section className="skills__category" key={group.title}>
+          {skills.groups.map((group, i) => (
+            <section className="skills__category" data-reveal style={delay(i * 0.08)} key={group.title}>
               <h3>{group.title}</h3>
               <ul className="skills__items" aria-label={group.title}>
                 {group.items.map((item) => (

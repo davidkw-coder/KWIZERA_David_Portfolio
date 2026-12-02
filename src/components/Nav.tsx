@@ -8,20 +8,16 @@ import { nav, site } from "@/data/content";
 export default function Nav() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [active, setActive] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [indicator, setIndicator] = useState({ left: 0, width: 0 });
-  const lastY = useRef(0);
   const pillRef = useRef<HTMLDivElement>(null);
 
-  /* Hide on scroll-down, reveal on scroll-up; add blur once past the top. */
+  /* Keep the floating navigation present, and deepen its surface after scroll. */
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 24);
-      setHidden(y > 320 && y > lastY.current);
-      lastY.current = y;
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -73,9 +69,7 @@ export default function Nav() {
   return (
     <>
       <header
-        className={`nav${scrolled ? " is-scrolled" : ""}${active === "#contact" ? " is-contact" : ""}${
-          hidden && !menuOpen && active !== "#contact" ? " is-hidden" : ""
-        }`}
+        className={`nav${scrolled ? " is-scrolled" : ""}${active === "#contact" ? " is-contact" : ""}`}
       >
         <Link className="nav__logo" href="/" aria-label={`${site.name} — home`}>
           <span className="dot" />

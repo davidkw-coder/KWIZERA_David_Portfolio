@@ -3,7 +3,7 @@ import { footer, site } from "@/data/content";
 export default function Footer() {
   return (
     <footer className="footer">
-      <div className="container footer__row">
+      <div className="container footer__row" data-reveal>
         <span>
           © {new Date().getFullYear()} {site.name} — {footer.note}
         </span>
