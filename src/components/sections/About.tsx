@@ -1,18 +1,20 @@
 import { about } from "@/data/content";
 import { delay } from "@/lib/reveal";
 import portrait from "../../../assets/KwizeraDavid_Gradient_HD.png";
+import Image from "next/image";
 
-export default function About() {
+export default function About({ pageHeading = false }: { pageHeading?: boolean }) {
   return (
     <section className="section about" id="about">
       <div className="container">
         <div className="about__grid">
           <figure className="about__figure">
             <div className="about__img" data-reveal-img>
-              <img
-                src={portrait.src}
+              <Image
+                src={portrait}
                 alt={about.title.join(" ")}
                 loading="lazy"
+                sizes="(max-width: 768px) 100vw, 42vw"
               />
             </div>
             <div className="about__facts">
@@ -31,9 +33,15 @@ export default function About() {
                 <span aria-hidden="true">// </span>
                 {about.label} · {about.kicker}
               </p>
-              <h2 className="h2" data-reveal style={delay(0.06)}>
-                {about.title[0]} <em>{about.title[1]}</em>
-              </h2>
+              {pageHeading ? (
+                <h1 className="h2" data-reveal style={delay(0.06)}>
+                  {about.title[0]} <em>{about.title[1]}</em>
+                </h1>
+              ) : (
+                <h2 className="h2" data-reveal style={delay(0.06)}>
+                  {about.title[0]} <em>{about.title[1]}</em>
+                </h2>
+              )}
             </div>
             {about.paragraphs.map((paragraph, i) => (
               <p data-reveal style={delay(i * 0.08)} key={i}>

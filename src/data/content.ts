@@ -17,9 +17,9 @@ export const site = {
   /** Short line shown next to the logo in the navbar. */
   available: "Full stack developer",
   meta: {
-    title: "Kwizera David — Full Stack Software Developer",
+    title: "Kwizera David | Full Stack Software Developer in Rwanda",
     description:
-      "Full stack software developer in Kigali, Rwanda. I build responsive web applications, REST APIs, secure authentication and data driven tools with React, Next.js, Node.js, MySQL and MongoDB.",
+      "Explore the portfolio of Kwizera David, a Full Stack Software Developer in Kigali, Rwanda, building responsive web applications with React, Next.js, Node.js, Express.js, MySQL and MongoDB.",
   },
 };
 
@@ -211,7 +211,7 @@ export const work = {
       name: "Winnaz Official Website",
       category: "Frontend · Sports",
       description:
-        "A responsive website built with reusable React components and checked for cross-browser compatibility across devices.",
+        "A responsive official website built with HTML, CSS, React.js and Tailwind CSS, using reusable frontend components and layouts for a consistent experience across devices.",
       stack: ["HTML", "CSS", "React.js", "Tailwind CSS"],
       liveUrl: "",
       repoUrl: "",
@@ -222,7 +222,7 @@ export const work = {
       name: "Silverback Football Official Website",
       category: "Full Stack · Sports",
       description:
-        "A full stack football website with secured backend endpoints, responsive pages and reusable UI components. REST APIs bring in live content; page load performance improved by an estimated 20%.",
+        "A full stack football website built with React.js, REST APIs, Express.js and MySQL. It combines responsive interfaces and reusable components with secure backend endpoints and live content integration; page load performance improved by an estimated 20%.",
       stack: ["React.js", "REST APIs", "Express.js", "MySQL"],
       liveUrl: "",
       repoUrl: "",

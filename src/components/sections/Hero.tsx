@@ -1,11 +1,12 @@
 import { hero, site } from "@/data/content";
+import Image from "next/image";
 import portrait from "../../../assets/KwizeraDavid_Gradient_Hero_HD.png";
 
 export default function Hero() {
   return (
     <section className="hero" id="hero">
       <div className="hero__portrait" aria-hidden="true" data-reveal-img>
-        <img src={portrait.src} alt="" />
+        <Image src={portrait} alt="" priority sizes="100vw" />
       </div>
 
       <div className="hero__shade" aria-hidden="true" />

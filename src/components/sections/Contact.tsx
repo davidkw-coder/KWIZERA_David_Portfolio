@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { contact, site, skills } from "@/data/content";
 import portrait from "../../../assets/KwizeraDavid_Gradient_HD.png";
+import Image from "next/image";
 
 export default function Contact() {
   const [isFlipped, setIsFlipped] = useState(false);
@@ -35,7 +36,7 @@ export default function Contact() {
               inert={isFlipped}
             >
               <div className="contact__photo">
-                <img src={portrait.src} alt={`${site.name} portrait`} />
+                <Image src={portrait} alt={`${site.name}, ${site.role} in ${site.location}`} sizes="(max-width: 768px) 80vw, 320px" loading="lazy" />
                 <span className="contact__micro">// CONTACT</span>
                 <span className="contact__target" aria-hidden="true" />
                 <button
@@ -49,7 +50,7 @@ export default function Contact() {
               </div>
 
               <div className="contact__identity">
-                <h1 id="contact-name">{site.name}</h1>
+                <h2 id="contact-name">{site.name}</h2>
                 <p>{site.role} <span>·</span> {site.location}</p>
               </div>
 

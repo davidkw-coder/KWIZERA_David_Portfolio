@@ -50,9 +50,9 @@ export default function Splash() {
     <div className={`splash${done ? " is-done" : ""}`} aria-hidden={done}>
       <div className="splash__inner">
         <p className="splash__label">{site.role}</p>
-        <h1 className="splash__name">
+        <p className="splash__name">
           {site.name}
-        </h1>
+        </p>
       </div>
       <div className="splash__track">
         <div

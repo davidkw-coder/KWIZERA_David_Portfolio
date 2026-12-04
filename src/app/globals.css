@@ -1819,7 +1819,8 @@ button {
   padding-bottom: 1rem;
   border-bottom: 1px solid rgba(255,255,255,.08);
 }
-.contact__identity h1 {
+.contact__identity h1,
+.contact__identity h2 {
   font-size: clamp(1.7rem, 5vw, 2.05rem);
   font-weight: 700;
   letter-spacing: -0.055em;

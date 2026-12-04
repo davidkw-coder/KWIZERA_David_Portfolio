@@ -2,10 +2,11 @@ import { work } from "@/data/content";
 import { delay } from "@/lib/reveal";
 import silverbackImage from "../../../assets/Silverback_screenshot.png";
 import winnazImage from "../../../assets/Winnaz_Screenshot.png";
+import Image from "next/image";
 
-const projectImages: Record<string, string> = {
-  silverback: silverbackImage.src,
-  winnaz: winnazImage.src,
+const projectImages = {
+  silverback: silverbackImage,
+  winnaz: winnazImage,
 };
 
 export default function Work() {
@@ -31,10 +32,11 @@ export default function Work() {
             <article className="work__item" key={project.index}>
               <div className="work__media work__media--screenshot" data-reveal-img style={delay(i * 0.12)}>
                 <span className="work__badge">{project.category}</span>
-                <img
-                  src={projectImages[project.image]}
+                <Image
+                  src={projectImages[project.image as keyof typeof projectImages]}
                   alt={`${project.name} — ${project.category}`}
                   loading="lazy"
+                  sizes="(max-width: 768px) 100vw, 58vw"
                 />
               </div>
 

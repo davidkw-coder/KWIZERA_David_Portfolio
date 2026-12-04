@@ -7,6 +7,7 @@ import CustomCursor from "@/components/CustomCursor";
 import Splash from "@/components/Splash";
 import Nav from "@/components/Nav";
 import ScrollReveal from "@/components/ScrollReveal";
+import { absoluteUrl, personJsonLd, siteUrl, websiteJsonLd } from "@/lib/seo";
 
 const grotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -23,13 +24,31 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
-  title: site.meta.title,
+  metadataBase: new URL(siteUrl),
+  title: { default: site.meta.title, template: `%s | ${site.name}` },
   description: site.meta.description,
+  applicationName: `${site.name} Portfolio`,
+  authors: [{ name: site.name, url: absoluteUrl("/about") }],
+  creator: site.name,
+  publisher: site.name,
+  keywords: [
+    site.name, "Kwizera David Software Developer", "Full Stack Developer in Rwanda",
+    "Full Stack Developer in Kigali", "Software Developer in Rwanda",
+    "React Developer in Rwanda", "Next.js Developer", "Node.js Developer",
+    "Web Application Developer", "Backend Developer", "Frontend Developer",
+  ],
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   openGraph: {
     title: site.meta.title,
     description: site.meta.description,
-    type: "profile",
+    type: "website",
+    url: absoluteUrl("/"),
+    siteName: `${site.name} Portfolio`,
+    locale: "en_RW",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${site.name} — ${site.role} in Kigali, Rwanda` }],
   },
+  twitter: { card: "summary_large_image", title: site.meta.title, description: site.meta.description, images: ["/opengraph-image"] },
 };
 
 export default function RootLayout({
@@ -40,6 +59,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${grotesk.variable} ${dmMono.variable}`}>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([personJsonLd, websiteJsonLd]).replace(/</g, "\\u003c") }} />
         <Splash />
         <CustomCursor />
         <SmoothScroll />
