@@ -49,9 +49,9 @@ export default function Splash() {
   return (
     <div className={`splash${done ? " is-done" : ""}`} aria-hidden={done}>
       <div className="splash__inner">
-        <p className="splash__label">{site.role}</p>
-        <p className="splash__name">
-          {site.name}
+        <p className="splash__label">// THIS IS ME</p>
+        <p className="splash__name" aria-label={site.name}>
+          Kwizera<br />David<span aria-hidden="true">.</span>
         </p>
       </div>
       <div className="splash__track">

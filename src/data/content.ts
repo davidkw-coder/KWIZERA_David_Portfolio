@@ -92,26 +92,6 @@ export const about = {
     "I am a full stack developer building scalable web applications with React.js, Next.js, Node.js, Express.js, MySQL and MongoDB. My experience includes responsive interfaces, REST APIs, authentication and authorization, and cloud deployment.",
     "With a fellow developer, I have delivered projects for e-learning, recruitment, examination management, football content and retail. I have worked across the full development process, from requirements and database design through testing and deployment.",
   ],
-  education: {
-    title: "Advanced Diploma in Software Development (Level 5)",
-    institution: "INTANGO Technical Secondary School · Kigali",
-    year: "Graduated 2026",
-    coursework: [
-      "DevOps",
-      "Web Development",
-      "Backend Development",
-      "Database Systems",
-      "Fundamentals of Networking",
-      "Systems Design and Analysis",
-      "Data Structures and Algorithms",
-      "Entrepreneurship",
-    ],
-  },
-  credentials: [
-    { title: "Frontend with React.js", issuer: "freeCodeCamp · 2024" },
-    { title: "Fullstack", issuer: "Techtonic Africa (TTA)" },
-    { title: "Wavumbuzi Entrepreneur Medal", issuer: "Wavumbuzi" },
-  ],
   softSkills: [
     "Problem Solving",
     "Critical Thinking",
@@ -131,15 +111,12 @@ export const about = {
   ],
   facts: [
     { k: "Based in", v: "Kigali, Rwanda" },
-    { k: "Education", v: "Advanced Diploma · Level 5" },
-    { k: "Graduated", v: "2026 · INTANGO Technical Secondary School" },
-    { k: "Languages", v: "English · Kinyarwanda" },
   ],
 };
 
 export const experience = {
   label: "Experience",
-  title: ["Practical", "experience."],
+  title: ["Professional", "experience"],
   roles: [
     {
       period: "Project work",

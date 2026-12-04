@@ -50,29 +50,6 @@ export default function About({ pageHeading = false }: { pageHeading?: boolean }
             ))}
 
             <div className="about__cv-details">
-              <section className="about__cv-block" data-reveal aria-labelledby="about-education">
-                <h3 id="about-education">Education</h3>
-                <p className="about__cv-title">{about.education.title}</p>
-                <p className="about__cv-meta">
-                  {about.education.institution} · {about.education.year}
-                </p>
-                <p className="about__cv-meta">
-                  Coursework: {about.education.coursework.join(" · ")}
-                </p>
-              </section>
-
-              <section className="about__cv-block" data-reveal style={delay(0.08)} aria-labelledby="about-credentials">
-                <h3 id="about-credentials">Certifications & recognition</h3>
-                <ul className="about__credentials">
-                  {about.credentials.map((credential) => (
-                    <li key={credential.title}>
-                      <span>{credential.title}</span>
-                      <span>{credential.issuer}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
               <section className="about__cv-block" data-reveal style={delay(0.16)} aria-labelledby="about-strengths">
                 <h3 id="about-strengths">Professional strengths</h3>
                 <ul className="about__strengths">

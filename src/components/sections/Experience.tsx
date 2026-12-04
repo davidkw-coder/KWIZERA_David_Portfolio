@@ -3,7 +3,7 @@ import { delay } from "@/lib/reveal";
 
 export default function Experience() {
   return (
-    <section className="section" id="experience">
+    <section className="section experience" id="experience">
       <div className="container">
         <div className="sec-head">
           <p className="eyebrow" data-reveal>
@@ -22,9 +22,15 @@ export default function Experience() {
               style={delay(Math.min(i * 0.06, 0.18))}
               key={role.company}
             >
-              <span className="exp__idx">
-                {String(i + 1).padStart(2, "0")}
-              </span>
+              <div className="exp__top">
+                <span className="exp__idx">{String(i + 1).padStart(2, "0")}</span>
+                {role.period ? (
+                  <p className="exp__period">
+                    {role.period}
+                    {role.duration ? <span className="exp__duration"> · {role.duration}</span> : null}
+                  </p>
+                ) : null}
+              </div>
 
               <div className="exp__main">
                 <div>
@@ -42,17 +48,6 @@ export default function Experience() {
               </div>
 
               <div className="exp__aside">
-                {role.period ? (
-                  <p className="exp__period">
-                    {role.period}
-                    {role.duration ? (
-                      <>
-                        <br />
-                        <span className="exp__duration">{role.duration}</span>
-                      </>
-                    ) : null}
-                  </p>
-                ) : null}
                 <div className="exp__tags">
                   {role.tags.map((tag) => (
                     <span className="tag" key={tag}>
