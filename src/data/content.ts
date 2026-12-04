@@ -19,7 +19,7 @@ export const site = {
   meta: {
     title: "Kwizera David | Full Stack Software Developer in Rwanda",
     description:
-      "Explore the portfolio of Kwizera David, a Full Stack Software Developer in Kigali, Rwanda, building responsive web applications with React, Next.js, Node.js, Express.js, MySQL and MongoDB.",
+      "Discover Kwizera David's professional portfolio. Full Stack Software Developer in Kigali, Rwanda, specializing in React.js, Next.js, Node.js, Express.js, MySQL, and scalable web applications.",
   },
 };
 
@@ -53,7 +53,7 @@ export const intro = {
   label: "Intro",
   /** Big statement. Use {accent} markers to highlight phrases in the accent colour. */
   statement:
-    "I build {full stack web applications} with React, Next.js, Node.js, Express, MySQL and MongoDB — from responsive interfaces and secure APIs to deployment.",
+    "I’m Kwizera David, a Full Stack Software Developer based in Kigali, Rwanda. I build {web applications} with React, Next.js, Node.js, Express, MySQL and MongoDB — from responsive interfaces and secure APIs to deployment.",
   body: [
     "I have worked with a fellow developer to plan, build and deploy projects across education, recruitment, examinations and retail.",
     "My work includes role based access, REST APIs, responsive interfaces, database validation and testing. I break problems down, share tasks clearly and work through issues to their root cause.",
@@ -89,7 +89,7 @@ export const about = {
   kicker: "Developer · Collaborator · Problem Solver",
   title: ["I build useful", "web applications."],
   paragraphs: [
-    "I am a full stack developer building scalable web applications with React.js, Next.js, Node.js, Express.js, MySQL and MongoDB. My experience includes responsive interfaces, REST APIs, authentication and authorization, and cloud deployment.",
+    "I am Kwizera David, a full stack software developer based in Kigali, Rwanda. I build scalable web applications with React.js, Next.js, Node.js, Express.js, MySQL and MongoDB, including responsive interfaces, REST APIs, authentication, authorization and cloud deployment.",
     "With a fellow developer, I have delivered projects for e-learning, recruitment, examination management, football content and retail. I have worked across the full development process, from requirements and database design through testing and deployment.",
   ],
   softSkills: [

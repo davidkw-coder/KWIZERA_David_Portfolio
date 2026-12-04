@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import About from "@/components/sections/About";
 import Footer from "@/components/sections/Footer";
 import { site } from "@/data/content";
-import { absoluteUrl, personJsonLd, siteUrl } from "@/lib/seo";
+import { absoluteUrl, profilePageJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: { absolute: `About ${site.name} | ${site.role} in Kigali` },
@@ -21,14 +21,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "ProfilePage",
-        "@id": `${siteUrl}/about#profile`,
-        url: absoluteUrl("/about"),
-        name: `About ${site.name}`,
-        mainEntity: personJsonLd,
-      }).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageJsonLd).replace(/</g, "\\u003c") }} />
       <About pageHeading />
       <div className="section--dark">
         <Footer />

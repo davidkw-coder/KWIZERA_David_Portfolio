@@ -12,7 +12,7 @@ export default function About({ pageHeading = false }: { pageHeading?: boolean }
             <div className="about__img" data-reveal-img>
               <Image
                 src={portrait}
-                alt={about.title.join(" ")}
+                alt="Portrait of Kwizera David, Full Stack Software Developer in Kigali, Rwanda"
                 loading="lazy"
                 sizes="(max-width: 768px) 100vw, 42vw"
               />

@@ -59,7 +59,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${grotesk.variable} ${dmMono.variable}`}>
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([personJsonLd, websiteJsonLd]).replace(/</g, "\\u003c") }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": [personJsonLd, websiteJsonLd] }).replace(/</g, "\\u003c") }} />
         <Splash />
         <CustomCursor />
         <SmoothScroll />

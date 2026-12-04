@@ -1,4 +1,4 @@
-import { hero, site } from "@/data/content";
+import { hero } from "@/data/content";
 import Image from "next/image";
 import portrait from "../../../assets/KwizeraDavid_Gradient_Hero_HD.png";
 
@@ -10,10 +10,6 @@ export default function Hero() {
       </div>
 
       <div className="hero__shade" aria-hidden="true" />
-
-      <h1 className="sr-only">
-        {site.name}, {site.role}
-      </h1>
 
       <ul className="hero__socials" aria-label="Social links">
         {hero.socials.map((social) => (

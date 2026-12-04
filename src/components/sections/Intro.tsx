@@ -28,13 +28,13 @@ export default function Intro() {
               <span aria-hidden="true">// </span>
               {intro.label}
             </p>
-            <p
+            <h1
               className="intro__statement"
               data-reveal
               style={{ ...delay(0.08) }}
             >
               <Statement text={intro.statement} />
-            </p>
+            </h1>
           </div>
 
           <div className="intro__aside">
