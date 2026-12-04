@@ -2,8 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { nav, site } from "@/data/content";
+import portrait from "../../assets/KwizeraDavid_Gradient.png";
 
 export default function Nav() {
   const pathname = usePathname();
@@ -72,7 +74,7 @@ export default function Nav() {
         className={`nav${scrolled ? " is-scrolled" : ""}${active === "#contact" ? " is-contact" : ""}`}
       >
         <Link className="nav__logo" href="/" aria-label={`${site.name} — home`}>
-          <span className="dot" />
+          <Image className="nav__portrait" src={portrait} alt="" aria-hidden="true" priority />
           {site.name}
         </Link>
 

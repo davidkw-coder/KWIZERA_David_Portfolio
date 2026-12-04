@@ -502,12 +502,21 @@ button {
 
 .nav__logo {
   display: inline-flex;
-  align-items: baseline;
-  gap: 0.35rem;
+  align-items: center;
+  gap: 0.6rem;
   font-weight: 600;
   font-size: 1.05rem;
   letter-spacing: -0.02em;
   white-space: nowrap;
+}
+
+.nav__portrait {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 18%;
 }
 
 .nav__logo .dot {
