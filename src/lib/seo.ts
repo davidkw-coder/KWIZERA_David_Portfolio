@@ -8,16 +8,12 @@ export const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   "@id": `${siteUrl}/#person`,
-  name: site.name,
+  name: "KWIZERA David",
   jobTitle: site.role,
+  description: "A professional software developer based in Rwanda.",
   url: siteUrl,
   image: absoluteUrl("/kwizera-david-profile.png"),
   email: `mailto:${site.email}`,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Kigali",
-    addressCountry: "Rwanda",
-  },
   sameAs: [
     "https://www.linkedin.com/in/kwizera-david-66a029348",
     "https://github.com/davidkw-coder",

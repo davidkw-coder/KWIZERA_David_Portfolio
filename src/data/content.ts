@@ -17,9 +17,9 @@ export const site = {
   /** Short line shown next to the logo in the navbar. */
   available: "Full stack developer",
   meta: {
-    title: "Kwizera David | Full Stack Software Developer in Rwanda",
+    title: "KWIZERA David | Software Developer in Rwanda",
     description:
-      "Discover Kwizera David's professional portfolio. Full Stack Software Developer in Kigali, Rwanda, specializing in React.js, Next.js, Node.js, Express.js, MySQL, and scalable web applications.",
+      "Meet KWIZERA David, a software developer based in Rwanda. Explore his portfolio, collaborative web projects, and experience building responsive applications with React, Next.js, Node.js, and MySQL.",
   },
 };
 
@@ -53,7 +53,7 @@ export const intro = {
   label: "Intro",
   /** Big statement. Use {accent} markers to highlight phrases in the accent colour. */
   statement:
-    "I’m Kwizera David, a Full Stack Software Developer based in Kigali, Rwanda. I build {web applications} with React, Next.js, Node.js, Express, MySQL and MongoDB — from responsive interfaces and secure APIs to deployment.",
+    "I’m KWIZERA David, a Software Developer based in Kigali, Rwanda. I build {web applications} with React, Next.js, Node.js, Express, MySQL and MongoDB — from responsive interfaces and secure APIs to deployment.",
   body: [
     "I have worked with a fellow developer to plan, build and deploy projects across education, recruitment, examinations and retail.",
     "My work includes role based access, REST APIs, responsive interfaces, database validation and testing. I break problems down, share tasks clearly and work through issues to their root cause.",
