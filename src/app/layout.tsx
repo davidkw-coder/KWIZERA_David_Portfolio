@@ -23,6 +23,10 @@ const dmMono = DM_Mono({
   display: "swap",
 });
 
+// Set GOOGLE_SITE_VERIFICATION to the token from Search Console. It is omitted
+// from metadata until a real token is configured, so no placeholder is shipped.
+const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: site.meta.title, template: `%s | ${site.name}` },
@@ -44,6 +48,9 @@ export const metadata: Metadata = {
     apple: [{ url: "/icon.png", type: "image/png" }],
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+  ...(googleSiteVerification
+    ? { verification: { google: googleSiteVerification } }
+    : {}),
   openGraph: {
     title: site.meta.title,
     description: site.meta.description,
